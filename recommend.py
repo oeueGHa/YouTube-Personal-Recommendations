@@ -1,0 +1,50 @@
+import json
+from collections import Counter
+
+
+with open("videos.json", "r", encoding="utf-8") as file:
+    videos = json.load(file)
+with open("user_data.json", "r", encoding="utf-8") as file:
+    user_data = json.load(file)
+
+
+# print(f"Videos in dataset: {len(videos)}")
+# print(f"Liked videos: {len(user_data['liked_videos'])}")
+# print(f"Disliked videos: {len(user_data['disliked_videos'])}")
+# print(f"Watched videos: {len(user_data['watched_videos'])}")
+
+category_scores = Counter()
+
+# User's interests
+for video in videos:
+    if video["id"] in user_data["liked_videos"]:
+        for category in video["categories"]:
+            category_scores[category] += 1
+
+print("\nUser interests:")
+
+for category, score in category_scores.items():
+    print(" " + f"{category}:{score}")
+
+# Top recs
+video_scores = []
+for video in videos:
+    score = 0
+    for category in video["categories"]:
+        score += category_scores[category]
+    video_scores.append({
+        "video": video,
+        "score": score
+    })
+
+video_scores.sort(
+    key=lambda item: item["score"],
+    reverse=True
+)
+
+print("\nTop recommendations:")
+
+for item in video_scores[:10]:
+    video = item["video"]
+
+    print(f"{item['score']} | "f"{video['title']}")
