@@ -2,61 +2,68 @@ import json
 from collections import Counter
 
 
-with open("videos.json", "r", encoding="utf-8") as file:
-    videos = json.load(file)
-with open("user_data.json", "r", encoding="utf-8") as file:
-    user_data = json.load(file)
+def get_recommendations():
+    with open("videos.json", "r", encoding="utf-8") as file:
+        videos = json.load(file)
+    with open("user_data.json", "r", encoding="utf-8") as file:
+        user_data = json.load(file)
 
 
-# print(f"Videos in dataset: {len(videos)}")
-# print(f"Liked videos: {len(user_data['liked_videos'])}")
-# print(f"Disliked videos: {len(user_data['disliked_videos'])}")
-# print(f"Watched videos: {len(user_data['watched_videos'])}")
+    # print(f"Videos in dataset: {len(videos)}")
+    # print(f"Liked videos: {len(user_data['liked_videos'])}")
+    # print(f"Disliked videos: {len(user_data['disliked_videos'])}")
+    # print(f"Watched videos: {len(user_data['watched_videos'])}")
 
-category_scores = Counter()
-query_scores = Counter()
+    category_scores = Counter()
+    query_scores = Counter()
 
-# User's interests
-for video in videos:
-    if video["id"] in user_data["liked_videos"]:
+    # User's interests
+    for video in videos:
+        if video["id"] in user_data["liked_videos"]:
+            for category in video["categories"]:
+                category_scores[category] += 1 
+            for query in video["queries"]:
+                query_scores[query] += 1
+
+    # print("\nUser interests:")
+
+    # for category, score in category_scores.items():
+    #     print(" " + f"{category}:{score}")
+
+    # Top recs
+    video_scores = []
+    for video in videos:
+        if video["id"] in user_data["watched_videos"]:
+            continue
+        score = 0
         for category in video["categories"]:
-            category_scores[category] += 1 
+            score += category_scores[category]
         for query in video["queries"]:
-            query_scores[query] += 1
+            score += query_scores[query]
+        video_scores.append({
+            "video": video,
+            "score": score
+        })
 
-print("\nUser interests:")
+    video_scores.sort(
+        key=lambda item: (
+            item["score"], 
+            item["video"]["view_count"]
+        ),
+        reverse=True
+    )
 
-for category, score in category_scores.items():
-    print(" " + f"{category}:{score}")
+    # print("\nTop recommendations:")
 
-# Top recs
-video_scores = []
-for video in videos:
-    if video["id"] in user_data["watched_videos"]:
-        continue
-    score = 0
-    for category in video["categories"]:
-        score += category_scores[category]
-    for query in video["queries"]:
-        score += query_scores[query]
-    video_scores.append({
-        "video": video,
-        "score": score
-    })
+    # for item in video_scores[:10]:
+    #     video = item["video"]
 
-video_scores.sort(
-    key=lambda item: item["score"],
-    reverse=True
-)
-
-print("\nTop recommendations:")
-
-for item in video_scores[:10]:
-    video = item["video"]
-
-    print(
-        f"{item['score']} | " 
-        f"{video['title']} | "
-        f"{video['id']} | "
-        f"categories: {video['categories']} | "
-        f"queries: {video['queries']} | ")
+    #     print(
+    #         f"{item['score']} | " 
+    #         f"{video['title']} | "
+    #         f"{video['view_count']}")
+            #f"{video['id']} | "
+            #f"categories: {video['categories']} | "
+            #f"queries: {video['queries']} | ")
+    
+    return video_scores
