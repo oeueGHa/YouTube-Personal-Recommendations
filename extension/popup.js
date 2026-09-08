@@ -12,7 +12,9 @@ fetch("http://127.0.0.1:5000/recommendations")
             element.innerHTML = `
                 <p>
                     <strong>${video.score}</strong>
-                    <a href="https://www.youtube.com/watch?v=${video.id}" target="_blank">
+                    <a href="https://www.youtube.com/watch?v=${video.id}" target="_blank"
+                    data-id="${video.id}"
+                    class="video-link">
                         ${video.title}
                     </a>
                     <button data-id="${video.id}" data-action="like">Like</button>
@@ -22,6 +24,13 @@ fetch("http://127.0.0.1:5000/recommendations")
 
             container.appendChild(element);
         });
+
+        document.querySelectorAll(".video-link").forEach(link => {
+            link.addEventListener("click", () => {
+                sendFeedback(link.dataset.id, "watched");
+            });
+        });
+
         document.querySelectorAll("button").forEach(button => {
             button.addEventListener("click", () => {
                 sendFeedback(

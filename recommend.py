@@ -24,22 +24,32 @@ def get_recommendations():
                 category_scores[category] += 1 
             for query in video["queries"]:
                 query_scores[query] += 1
+        
+        elif video["id"] in user_data["disliked_videos"]:
+            for category in video["categories"]:
+                category_scores[category] -= 1 
+            for query in video["queries"]:
+                query_scores[query] -= 1
+            
 
-    # print("\nUser interests:")
+    print("\nUser interests:")
 
-    # for category, score in category_scores.items():
-    #     print(" " + f"{category}:{score}")
+    for category, score in category_scores.items():
+        print(" " + f"{category}:{score}")
 
     # Top recs
     video_scores = []
     for video in videos:
         if video["id"] in user_data["watched_videos"]:
             continue
+        
         score = 0
+
         for category in video["categories"]:
             score += category_scores[category]
         for query in video["queries"]:
             score += query_scores[query]
+
         video_scores.append({
             "video": video,
             "score": score

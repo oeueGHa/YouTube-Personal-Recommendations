@@ -43,6 +43,9 @@ def feedback():
     elif action == "dislike":
         if video_id not in user_data["disliked_videos"]:
             user_data["disliked_videos"].append(video_id)
+    elif action == "watched":
+        if video_id not in user_data["watched_videos"]:
+            user_data["watched_videos"].append(video_id)
 
     with open("user_data.json", "w", encoding="utf-8") as file:
         json.dump(user_data, file, ensure_ascii=False, indent=4)
