@@ -1,0 +1,72 @@
+body {
+    width: 420px;
+    margin: 0;
+    padding: 16px;
+    font-family: Arial, sans-serif;
+    background: #181818;
+    color: white;
+}
+
+h1 {
+    margin-top: 0;
+    font-size: 22px;
+}
+
+#recommendations {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.video-card {
+    overflow: hidden;
+    border-radius: 8px;
+    background: #242424;
+}
+
+.thumbnail {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.video-content {
+    padding: 16px;
+}
+
+.video-title {
+    display: block;
+    margin-bottom: 8px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.video-title:hover {
+    text-decoration: underline;
+}
+
+.score {
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+.reason {
+    margin-bottom: 10px;
+    color: #aaa;
+    font-size: 12px;
+}
+
+button {
+    margin-right: 6px;
+    padding: 5px 9px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.8;
+}

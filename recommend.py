@@ -21,13 +21,13 @@ def get_recommendations():
     for video in videos:
         if video["id"] in user_data["liked_videos"]:
             for category in video["categories"]:
-                category_scores[category] += 1 
+                category_scores[category] += 3 
             for query in video["queries"]:
-                query_scores[query] += 1
+                query_scores[query] += 2
         
         elif video["id"] in user_data["disliked_videos"]:
             for category in video["categories"]:
-                category_scores[category] -= 1 
+                category_scores[category] -= 2 
             for query in video["queries"]:
                 query_scores[query] -= 1
             
@@ -42,17 +42,25 @@ def get_recommendations():
     for video in videos:
         if video["id"] in user_data["watched_videos"]:
             continue
+        if video["id"] in user_data["disliked_videos"]:
+            continue
         
         score = 0
+        reasons = []
 
         for category in video["categories"]:
-            score += category_scores[category]
+            category_score = category_scores[category]
+            score += category_score
+            if category_score > 0: reasons.append(category)
         for query in video["queries"]:
-            score += query_scores[query]
+            query_score = query_scores[query]
+            score += query_score
+            if query_score > 0: reasons.append(query)
 
         video_scores.append({
             "video": video,
-            "score": score
+            "score": score,
+            "reasons": reasons
         })
 
     video_scores.sort(

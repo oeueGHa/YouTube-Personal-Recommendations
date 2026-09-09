@@ -168,6 +168,7 @@ for i in range(0, len(all_video_ids), 50):
             "categories": video_sources[video["id"]]["categories"],
             "queries": video_sources[video["id"]]["queries"],
             "title": snippet["title"],
+            "thumbnail": f"https://i.ytimg.com/vi/{video["id"]}/hqdefault.jpg",
             "description": snippet["description"],
             "channel": snippet["channelTitle"],
             "channel_id": snippet["channelId"],

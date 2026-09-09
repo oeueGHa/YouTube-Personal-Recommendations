@@ -1,56 +1,96 @@
-fetch("http://127.0.0.1:5000/recommendations")
-    .then(response => response.json())
-    .then(videos => {
-        const container = document.getElementById("recommendations");
+function loadRecommendations() {
+    fetch("http://127.0.0.1:5000/recommendations")
+        .then(response => response.json())
+        .then(videos => {
+            const container = document.getElementById("recommendations");
 
-        container.innerHTML = ""; // removes viscera of initial HTML fillings
+            container.innerHTML = ""; // removes viscera of initial HTML fillings
 
-        videos.forEach(video => {
-            const element = document.createElement("div");
+            videos.forEach(video => {
+                const element = document.createElement("div");
 
-            // Interface's design
-            element.innerHTML = `
-                <p>
-                    <strong>${video.score}</strong>
-                    <a href="https://www.youtube.com/watch?v=${video.id}" target="_blank"
-                    data-id="${video.id}"
-                    class="video-link">
-                        ${video.title}
+                element.className = "video-card";
+
+                // Interface's design
+                element.innerHTML = `
+                    <a href="https://www.youtube.com/watch?v=${video.id}" 
+                        target="_blank"
+                        data-id="${video.id}"
+                        class="video-link">
+
+                        <img
+                            src="${video.thumbnail}"
+                            class="thumbnail"
+                            alt="${video.title}"
+                        >
                     </a>
-                    <button data-id="${video.id}" data-action="like">Like</button>
-                    <button data-id="${video.id}" data-action="dislike">Dislike</button>
-                </p>
-            `;
+                    
+                    <div class="video-content">
+                        <a href="https://www.youtube.com/watch?v=${video.id}" 
+                            target="_blank"
+                            data-id="${video.id}"
+                            class="video-title">
+                            ${video.title}
+                        </a>
 
-            container.appendChild(element);
-        });
+                        <div class="score">
+                            <strong>Score: ${video.score}</strong>
+                            </div>
 
-        document.querySelectorAll(".video-link").forEach(link => {
-            link.addEventListener("click", () => {
-                sendFeedback(link.dataset.id, "watched");
+                        <div class="reason">
+                                ${getReasonText(video.reasons)}
+                        </div>
+
+                        <button data-id="${video.id}" data-action="like">Like</button>
+                        <button data-id="${video.id}" data-action="dislike">Dislike</button>
+                    </div>
+                `;
+
+                container.appendChild(element);
             });
+
+           addEventListeners()
+        })
+
+
+        .catch(error => {
+            document.getElementById("recommendations").textContent =
+                "А коннекта 👉👈 не будет, чмо 🫵😁.";
+            
+            console.error(error);
         });
+}
 
-        document.querySelectorAll("button").forEach(button => {
-            button.addEventListener("click", () => {
-                sendFeedback(
-                    button.dataset.id,
-                    button.dataset.action
-                );
-            });
+
+function getReasonText(reasons) {
+    if (reasons.length === 0) {return "Recommended for you";}
+
+    return `Because you liked: ${reasons.join(", ")}`;
+}
+
+
+
+function addEventListeners() {
+    document.querySelectorAll(".video-link").forEach(link => {
+        link.addEventListener("click", () => {
+            sendFeedback(link.dataset.id, "watched");
         });
-    })
-
-
-    .catch(error => {
-        document.getElementById("recommendations").textContent =
-            "Could not connect to recommendation server.";
-        
-        console.error(error);
     });
+
+    document.querySelectorAll("button").forEach(button => {
+        button.addEventListener("click", () => {
+            sendFeedback(
+                button.dataset.id,
+                button.dataset.action
+            );
+        });
+    });
+}
 
 
 function sendFeedback(videoId, action) {
+    console.log("Sending feedback:", videoId, action);
+    
     fetch("http://127.0.0.1:5000/feedback", {
         method: "POST",
         headers: {
@@ -60,5 +100,21 @@ function sendFeedback(videoId, action) {
             video_id: videoId,
             action: action
         })
-    });
+    })
+        .then(response => {
+            console.log("Feedback response:", response.status);
+            return response.json();
+        })
+        .then(data => {
+            console.log("Feedback saved:", data.status);
+            loadRecommendations()
+        })
+        .catch(error => {
+            console.error("Feedback error:", error);
+        });
 }
+
+
+loadRecommendations()
+
+

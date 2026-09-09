@@ -21,7 +21,9 @@ def recommendations():
         results.append({
             "id": video["id"],
             "title": video["title"],
-            "score": item["score"]
+            "score": item["score"],
+            "reasons": item["reasons"],
+            "thumbnail": video["thumbnail"],
         })
     
     return jsonify(results)
@@ -40,9 +42,17 @@ def feedback():
     if action == "like":
         if video_id not in user_data["liked_videos"]:
             user_data["liked_videos"].append(video_id)
+
+        if video_id in user_data["disliked_videos"]:
+            user_data["disliked_videos"].remove(video_id)
+
     elif action == "dislike":
         if video_id not in user_data["disliked_videos"]:
             user_data["disliked_videos"].append(video_id)
+
+        if video_id in user_data["liked_videos"]:
+            user_data["liked_videos"].remove(video_id)
+            
     elif action == "watched":
         if video_id not in user_data["watched_videos"]:
             user_data["watched_videos"].append(video_id)
