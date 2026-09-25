@@ -1,3 +1,46 @@
+function loadProfiles() {
+    fetch("http://127.0.0.1:5000/profiles")
+        .then(response => response.json())
+        .then(data => {
+            const select = document.getElementById("profile-select");
+
+            select.innerHTML = "";
+
+            for (const [id, profile] of Object.entries(data.profiles)) {
+                const option = document.createElement("option");
+
+                option.value = id;
+                option.textContent = profile.name;
+
+                if (id === data.active_profile) {
+                    option.selected = true;
+                }
+
+                select.appendChild(option);
+            }
+        })
+        .catch(error => {
+            console.error("Profile error:", error);
+        });
+}
+
+
+function changeProfile(profileId) {
+    fetch(`http://127.0.0.1:5000/profiles/${profileId}`, {
+        method: "POST"
+    })
+        .then(response => response.json())
+        .then(data => {
+            console.log("Profile changed:", data.active_profile);
+
+            loadRecommendations();
+        })
+        .catch(error => {
+            console.error("Profile change error:", error);
+        });
+}
+
+
 function loadRecommendations() {
     fetch("http://127.0.0.1:5000/recommendations")
         .then(response => response.json())
@@ -115,6 +158,14 @@ function sendFeedback(videoId, action) {
 }
 
 
+document
+    .getElementById("profile-select")
+    .addEventListener("change", event => {
+        changeProfile(event.target.value);
+    });
+
+
+loadProfiles()
 loadRecommendations()
 
 

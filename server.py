@@ -63,4 +63,36 @@ def feedback():
     return jsonify({"status": "ok"})
 
 
+@app.route("/profiles")
+def profiles():
+    with open("config.json", "r", encoding="utf-8") as file:
+        config = json.load(file)
+
+    return jsonify({
+        "active_profile": config["active_profile"],
+        "profiles": config["profiles"]
+    })
+
+
+@app.route("/profiles/<profile_id>", methods=["POST"])
+def change_profile(profile_id):
+    with open("config.json", "r", encoding="utf-8") as file:
+        config = json.load(file)
+
+    if profile_id not in config["profiles"]:
+        return jsonify({
+            "error": "Profile not found"
+        }), 404
+
+    config["active_profile"] = profile_id
+
+    with open("config.json", "w", encoding="utf-8") as file:
+        json.dump(config, file, ensure_ascii=False, indent=4)
+
+    return jsonify({
+        "status": "ok",
+        "active_profile": profile_id
+    })
+
+
 app.run(debug=True)
