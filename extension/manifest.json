@@ -8,5 +8,19 @@
     },
      "host_permissions": [
         "http://127.0.0.1:5000/*"
+    ],
+    "content_scripts": [
+        {
+            "matches": [
+                "https://www.youtube.com/*"
+            ],
+            "js": [
+                "youtube.js"
+            ],
+            "css": [
+                "youtube.css"
+            ],
+            "run_at": "document_idle"
+        }
     ]
 }

@@ -1,0 +1,111 @@
+#sexy-saucy-panel {
+    margin-top: 16px;
+    padding: 16px;
+
+    border-radius: 12px;
+
+    background: #181818;
+    color: white;
+
+    font-family: Arial, sans-serif;
+}
+
+
+.sexy-saucy-title {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+.sexy-saucy-subtitle {
+    margin-top: 4px;
+    margin-bottom: 12px;
+
+    color: #aaa;
+    font-size: 13px;
+}
+
+
+.sexy-saucy-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+
+.sexy-saucy-button {
+    padding: 8px 12px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: #303030;
+    color: white;
+
+    cursor: pointer;
+}
+
+
+.sexy-saucy-button:hover {
+    background: #444;
+}
+
+
+#sexy-saucy-message {
+    min-height: 18px;
+
+    margin-top: 8px;
+
+    color: #aaa;
+    font-size: 12px;
+}
+
+
+.sexy-saucy-recommendations-title {
+    margin-top: 16px;
+    margin-bottom: 8px;
+
+    font-size: 15px;
+    font-weight: bold;
+}
+
+
+#sexy-saucy-recommendations {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+
+.sexy-saucy-recommendation a {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+
+    column-gap: 10px;
+
+    color: white;
+    text-decoration: none;
+}
+
+
+.sexy-saucy-recommendation img {
+    width: 120px;
+    height: 68px;
+
+    object-fit: cover;
+
+    border-radius: 6px;
+}
+
+
+.sexy-saucy-recommendation-title {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+.sexy-saucy-recommendation-score {
+    margin-top: 5px;
+
+    color: #aaa;
+    font-size: 12px;
+}
